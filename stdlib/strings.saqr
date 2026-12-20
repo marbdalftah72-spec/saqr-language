@@ -1,0 +1,175 @@
+// Saqr standard library -- strings.saqr (written in Saqr itself)
+// Builder 6/8. Pure-Saqr reference implementation; the Python built-in
+// `import "strings";` provides the same operations natively.
+// Assumes core Saqr: let / fn / if-else / while / return, string indexing
+// s[i] yielding a 1-char string, len() and push().
+
+fn is_space(ch) {
+    return ch == " " || ch == "\t" || ch == "\n" || ch == "\r";
+}
+
+fn trim_left(s) {
+    let i = 0;
+    while (i < len(s) && is_space(s[i])) { i = i + 1; }
+    return substring(s, i, len(s));
+}
+
+fn trim_right(s) {
+    let i = len(s);
+    while (i > 0 && is_space(s[i - 1])) { i = i - 1; }
+    return substring(s, 0, i);
+}
+
+fn trim(s) {
+    return trim_right(trim_left(s));
+}
+
+fn substring(s, start, end) {
+    // Half-open [start, end), clamped to the string bounds.
+    let n = len(s);
+    let a = start;
+    let b = end;
+    if (a < 0) { a = 0; }
+    if (b > n) { b = n; }
+    let out = "";
+    let i = a;
+    while (i < b) {
+        out = out + s[i];
+        i = i + 1;
+    }
+    return out;
+}
+
+fn starts_with(s, prefix) {
+    if (len(prefix) > len(s)) { return false; }
+    return substring(s, 0, len(prefix)) == prefix;
+}
+
+fn ends_with(s, suffix) {
+    if (len(suffix) > len(s)) { return false; }
+    return substring(s, len(s) - len(suffix), len(s)) == suffix;
+}
+
+fn index_of(s, sub) {
+    let n = len(s);
+    let m = len(sub);
+    if (m == 0) { return 0; }
+    let i = 0;
+    while (i + m <= n) {
+        if (substring(s, i, i + m) == sub) { return i; }
+        i = i + 1;
+    }
+    return -1;
+}
+
+fn contains(s, sub) {
+    return index_of(s, sub) >= 0;
+}
+
+fn split(s, sep) {
+    // Split on a non-empty separator string.
+    let out = [];
+    let start = 0;
+    let i = 0;
+    while (i + len(sep) <= len(s)) {
+        if (substring(s, i, i + len(sep)) == sep) {
+            push(out, substring(s, start, i));
+            i = i + len(sep);
+            start = i;
+        } else {
+            i = i + 1;
+        }
+    }
+    push(out, substring(s, start, len(s)));
+    return out;
+}
+
+fn join(parts, sep) {
+    let out = "";
+    let i = 0;
+    while (i < len(parts)) {
+        if (i > 0) { out = out + sep; }
+        out = out + parts[i];
+        i = i + 1;
+    }
+    return out;
+}
+
+fn replace(s, old, new_part) {
+    return join(split(s, old), new_part);
+}
+
+fn repeat(s, n) {
+    let out = "";
+    let i = 0;
+    while (i < n) {
+        out = out + s;
+        i = i + 1;
+    }
+    return out;
+}
+
+fn reverse(s) {
+    let out = "";
+    let i = len(s) - 1;
+    while (i >= 0) {
+        out = out + s[i];
+        i = i - 1;
+    }
+    return out;
+}
+
+fn pad_left(s, width, fill) {
+    let out = s;
+    while (len(out) < width) { out = fill + out; }
+    return out;
+}
+
+fn pad_right(s, width, fill) {
+    let out = s;
+    while (len(out) < width) { out = out + fill; }
+    return out;
+}
+
+fn is_digit(ch) {
+    return ch >= "0" && ch <= "9";
+}
+
+fn is_alpha(ch) {
+    return (ch >= "a" && ch <= "z") || (ch >= "A" && ch <= "Z");
+}
+
+fn count_occurrences(s, sub) {
+    if (len(sub) == 0) { return 0; }
+    let n = 0;
+    let i = 0;
+    while (i + len(sub) <= len(s)) {
+        if (substring(s, i, i + len(sub)) == sub) {
+            n = n + 1;
+            i = i + len(sub);
+        } else {
+            i = i + 1;
+        }
+    }
+    return n;
+}
+
+fn words(s) {
+    // Split on runs of whitespace, dropping empties.
+    let out = [];
+    let current = "";
+    let i = 0;
+    while (i < len(s)) {
+        if (is_space(s[i])) {
+            if (len(current) > 0) {
+                push(out, current);
+                current = "";
+            }
+        } else {
+            current = current + s[i];
+        }
+        i = i + 1;
+    }
+    if (len(current) > 0) { push(out, current); }
+    return out;
+}

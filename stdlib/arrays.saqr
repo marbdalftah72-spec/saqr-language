@@ -1,0 +1,230 @@
+// Saqr standard library -- arrays.saqr (written in Saqr itself)
+// Builder 6/8. Pure-Saqr reference implementation; the Python built-in
+// `import "arrays";` provides the same operations natively.
+// Assumes core Saqr: let / fn / closures / if-else / while / return,
+// arrays with indexing, len() and push().
+
+fn map(arr, f) {
+    let out = [];
+    let i = 0;
+    while (i < len(arr)) {
+        push(out, f(arr[i]));
+        i = i + 1;
+    }
+    return out;
+}
+
+fn filter(arr, pred) {
+    let out = [];
+    let i = 0;
+    while (i < len(arr)) {
+        if (pred(arr[i])) { push(out, arr[i]); }
+        i = i + 1;
+    }
+    return out;
+}
+
+fn reduce(arr, f, init) {
+    let acc = init;
+    let i = 0;
+    while (i < len(arr)) {
+        acc = f(acc, arr[i]);
+        i = i + 1;
+    }
+    return acc;
+}
+
+fn sum(arr) {
+    return reduce(arr, fn(a, b) { return a + b; }, 0);
+}
+
+fn product(arr) {
+    return reduce(arr, fn(a, b) { return a * b; }, 1);
+}
+
+fn reverse(arr) {
+    let out = [];
+    let i = len(arr) - 1;
+    while (i >= 0) {
+        push(out, arr[i]);
+        i = i - 1;
+    }
+    return out;
+}
+
+fn slice(arr, start, end) {
+    // Half-open [start, end); negative indices count from the end.
+    let n = len(arr);
+    let s = start;
+    let e = end;
+    if (s < 0) { s = n + s; }
+    if (e < 0) { e = n + e; }
+    if (s < 0) { s = 0; }
+    if (e > n) { e = n; }
+    let out = [];
+    let i = s;
+    while (i < e) {
+        push(out, arr[i]);
+        i = i + 1;
+    }
+    return out;
+}
+
+fn zip(a, b) {
+    let n = len(a);
+    if (len(b) < n) { n = len(b); }
+    let out = [];
+    let i = 0;
+    while (i < n) {
+        push(out, [a[i], b[i]]);
+        i = i + 1;
+    }
+    return out;
+}
+
+fn enumerate(arr) {
+    let out = [];
+    let i = 0;
+    while (i < len(arr)) {
+        push(out, [i, arr[i]]);
+        i = i + 1;
+    }
+    return out;
+}
+
+fn range(start, stop, step) {
+    let out = [];
+    let i = start;
+    if (step > 0) {
+        while (i < stop) { push(out, i); i = i + step; }
+    } else {
+        while (i > stop) { push(out, i); i = i + step; }
+    }
+    return out;
+}
+
+fn contains(arr, value) {
+    return index_of(arr, value) >= 0;
+}
+
+fn index_of(arr, value) {
+    let i = 0;
+    while (i < len(arr)) {
+        if (arr[i] == value) { return i; }
+        i = i + 1;
+    }
+    return -1;
+}
+
+fn find(arr, pred) {
+    let i = 0;
+    while (i < len(arr)) {
+        if (pred(arr[i])) { return arr[i]; }
+        i = i + 1;
+    }
+    return nil;
+}
+
+fn any(arr, pred) {
+    let i = 0;
+    while (i < len(arr)) {
+        if (pred(arr[i])) { return true; }
+        i = i + 1;
+    }
+    return false;
+}
+
+fn all(arr, pred) {
+    let i = 0;
+    while (i < len(arr)) {
+        if (!pred(arr[i])) { return false; }
+        i = i + 1;
+    }
+    return true;
+}
+
+fn flatten(arr) {
+    // One level deep.
+    let out = [];
+    let i = 0;
+    while (i < len(arr)) {
+        let item = arr[i];
+        let j = 0;
+        while (j < len(item)) {
+            push(out, item[j]);
+            j = j + 1;
+        }
+        i = i + 1;
+    }
+    return out;
+}
+
+fn unique(arr) {
+    let out = [];
+    let i = 0;
+    while (i < len(arr)) {
+        if (!contains(out, arr[i])) { push(out, arr[i]); }
+        i = i + 1;
+    }
+    return out;
+}
+
+fn chunk(arr, size) {
+    let out = [];
+    let i = 0;
+    while (i < len(arr)) {
+        push(out, slice(arr, i, i + size));
+        i = i + size;
+    }
+    return out;
+}
+
+fn concat(a, b) {
+    let out = slice(a, 0, len(a));
+    let i = 0;
+    while (i < len(b)) {
+        push(out, b[i]);
+        i = i + 1;
+    }
+    return out;
+}
+
+fn first(arr) {
+    if (len(arr) == 0) { return nil; }
+    return arr[0];
+}
+
+fn last(arr) {
+    if (len(arr) == 0) { return nil; }
+    return arr[len(arr) - 1];
+}
+
+fn min_of(arr) {
+    let best = arr[0];
+    let i = 1;
+    while (i < len(arr)) {
+        if (arr[i] < best) { best = arr[i]; }
+        i = i + 1;
+    }
+    return best;
+}
+
+fn max_of(arr) {
+    let best = arr[0];
+    let i = 1;
+    while (i < len(arr)) {
+        if (arr[i] > best) { best = arr[i]; }
+        i = i + 1;
+    }
+    return best;
+}
+
+fn count(arr, pred) {
+    let n = 0;
+    let i = 0;
+    while (i < len(arr)) {
+        if (pred(arr[i])) { n = n + 1; }
+        i = i + 1;
+    }
+    return n;
+}

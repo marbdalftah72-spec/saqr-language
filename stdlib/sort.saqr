@@ -1,0 +1,183 @@
+// Saqr standard library -- sort.saqr (written in Saqr itself)
+// Builder 6/8. Sorting and searching algorithms in pure Saqr. Unlike the
+// other stdlib/*.saqr reference files, `sort` has no Python built-in twin,
+// so `import "sort";` loads this file as a user module.
+// Assumes core Saqr: let / fn / closures / if-else / while / return,
+// arrays with indexing and assignment, len() and push().
+// Every sort returns a NEW array; the input is never mutated.
+
+fn copy(arr) {
+    let out = [];
+    let i = 0;
+    while (i < len(arr)) {
+        push(out, arr[i]);
+        i = i + 1;
+    }
+    return out;
+}
+
+fn swap(arr, i, j) {
+    let tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+}
+
+fn bubble_sort(arr) {
+    let a = copy(arr);
+    let n = len(a);
+    let i = 0;
+    while (i < n) {
+        let swapped = false;
+        let j = 0;
+        while (j + 1 < n - i) {
+            if (a[j] > a[j + 1]) {
+                swap(a, j, j + 1);
+                swapped = true;
+            }
+            j = j + 1;
+        }
+        if (!swapped) { return a; }
+        i = i + 1;
+    }
+    return a;
+}
+
+fn insertion_sort(arr) {
+    let a = copy(arr);
+    let i = 1;
+    while (i < len(a)) {
+        let key = a[i];
+        let j = i - 1;
+        while (j >= 0 && a[j] > key) {
+            a[j + 1] = a[j];
+            j = j - 1;
+        }
+        a[j + 1] = key;
+        i = i + 1;
+    }
+    return a;
+}
+
+fn selection_sort(arr) {
+    let a = copy(arr);
+    let n = len(a);
+    let i = 0;
+    while (i < n) {
+        let best = i;
+        let j = i + 1;
+        while (j < n) {
+            if (a[j] < a[best]) { best = j; }
+            j = j + 1;
+        }
+        swap(a, i, best);
+        i = i + 1;
+    }
+    return a;
+}
+
+fn merge(left, right) {
+    let out = [];
+    let i = 0;
+    let j = 0;
+    while (i < len(left) && j < len(right)) {
+        if (left[i] <= right[j]) {
+            push(out, left[i]);
+            i = i + 1;
+        } else {
+            push(out, right[j]);
+            j = j + 1;
+        }
+    }
+    while (i < len(left)) { push(out, left[i]); i = i + 1; }
+    while (j < len(right)) { push(out, right[j]); j = j + 1; }
+    return out;
+}
+
+fn merge_sort(arr) {
+    let n = len(arr);
+    if (n <= 1) { return copy(arr); }
+    let mid = n / 2;                 // integer division in Saqr
+    let left = [];
+    let right = [];
+    let i = 0;
+    while (i < mid) { push(left, arr[i]); i = i + 1; }
+    while (i < n) { push(right, arr[i]); i = i + 1; }
+    return merge(merge_sort(left), merge_sort(right));
+}
+
+fn quick_sort(arr) {
+    let n = len(arr);
+    if (n <= 1) { return copy(arr); }
+    let pivot = arr[n - 1];
+    let less = [];
+    let equal = [];
+    let greater = [];
+    let i = 0;
+    while (i < n) {
+        if (arr[i] < pivot) { push(less, arr[i]); }
+        if (arr[i] == pivot) { push(equal, arr[i]); }
+        if (arr[i] > pivot) { push(greater, arr[i]); }
+        i = i + 1;
+    }
+    return concat3(quick_sort(less), equal, quick_sort(greater));
+}
+
+fn concat3(a, b, c) {
+    let out = copy(a);
+    let i = 0;
+    while (i < len(b)) { push(out, b[i]); i = i + 1; }
+    i = 0;
+    while (i < len(c)) { push(out, c[i]); i = i + 1; }
+    return out;
+}
+
+fn sort_by(arr, key_fn) {
+    // Insertion sort on key_fn(item); stable for equal keys.
+    let a = copy(arr);
+    let i = 1;
+    while (i < len(a)) {
+        let key = a[i];
+        let j = i - 1;
+        while (j >= 0 && key_fn(a[j]) > key_fn(key)) {
+            a[j + 1] = a[j];
+            j = j - 1;
+        }
+        a[j + 1] = key;
+        i = i + 1;
+    }
+    return a;
+}
+
+fn is_sorted(arr) {
+    let i = 0;
+    while (i + 1 < len(arr)) {
+        if (arr[i] > arr[i + 1]) { return false; }
+        i = i + 1;
+    }
+    return true;
+}
+
+fn binary_search(arr, target) {
+    // Index of target in a sorted array, or -1.
+    let lo = 0;
+    let hi = len(arr) - 1;
+    while (lo <= hi) {
+        let mid = (lo + hi) / 2;     // integer division in Saqr
+        if (arr[mid] == target) { return mid; }
+        if (arr[mid] < target) {
+            lo = mid + 1;
+        } else {
+            hi = mid - 1;
+        }
+    }
+    return -1;
+}
+
+fn linear_search(arr, target) {
+    let i = 0;
+    while (i < len(arr)) {
+        if (arr[i] == target) { return i; }
+        i = i + 1;
+    }
+    return -1;
+}
