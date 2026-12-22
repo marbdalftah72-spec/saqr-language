@@ -1,13 +1,18 @@
 # Saqr — صقر
 
-**Saqr** (Arabic: صقر, "falcon") is a small, dynamically-typed programming
-language with optional type annotations, first-class functions and closures,
+> **Scope:** Saqr is a compiler and interpreter learning lab built in Python
+> to study how lexers, parsers, interpreters, bytecode compilers, virtual
+> machines and optimizers work. It is presented as an educational
+> implementation exercise, not as a production programming language.
+
+**Saqr** (Arabic: صقر, "falcon") is a small, dynamically-typed language
+implementation exercise with optional type annotations, first-class functions and closures,
 classes, arrays, maps, and modules. It ships with two execution engines —
 a tree-walking **interpreter** and a bytecode **compiler + virtual machine** —
 plus an **optimizer** that rewrites programs before either engine runs them,
 and a standard library written partly in Saqr itself.
 
-Saqr is a teaching language: every stage of the pipeline (lexer, parser,
+Saqr is a teaching lab: every stage of the pipeline (lexer, parser,
 interpreter, compiler, VM, optimizer) is small enough to read in an
 afternoon, yet the language is expressive enough to write quicksort, a
 linked list, a bank-account model, and a word counter in it. All of those
