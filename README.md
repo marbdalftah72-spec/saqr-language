@@ -227,3 +227,16 @@ Educational project. Use it, read it, break it, fix it.
 ![Saqr Language repository card](https://github-readme-stats.vercel.app/api/pin/?username=marbdalftah72-spec&repo=saqr-language&theme=tokyonight&hide_border=true)
 
 [🌐 Portfolio](https://marbdalftah72-spec.github.io/portfolio/) · [💼 LinkedIn](https://www.linkedin.com/in/ammar-abdelfttah-4279b0325/) · [🐙 GitHub Profile](https://github.com/marbdalftah72-spec)
+
+---
+
+## Logo and scope
+
+<p align="center">
+  <img src="assets/logo.svg" alt="Saqr compiler and interpreter lab logo" width="180" />
+</p>
+
+Saqr is an educational compiler/interpreter lab in Python: lexer, parser,
+tree-walking interpreter, bytecode compiler and VM, and an optimizer,
+documented in Arabic and English. Full scope, deliberate non-goals, known
+limitations, and how to verify: [docs/SCOPE.md](docs/SCOPE.md).
