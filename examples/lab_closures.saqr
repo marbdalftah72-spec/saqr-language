@@ -1,0 +1,19 @@
+// Lab example: closures capture variables, not values.
+// Each counter keeps its own captured `count`.
+// expect: 11
+// expect: 12
+// expect: 101
+
+fn make_counter(start) {
+    let count = start;
+    return fn() {
+        count = count + 1;
+        return count;
+    };
+}
+
+let a = make_counter(10);
+let b = make_counter(100);
+print(a());
+print(a());
+print(b() - 0 + 0); // b() is 101; arithmetic kept trivial on purpose
