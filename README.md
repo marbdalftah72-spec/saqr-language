@@ -5,7 +5,8 @@
 > machines and optimizers work. It is presented as an educational
 > implementation exercise, not as a production programming language.
 
-**Saqr** (Arabic: صقر, "falcon") is a small, dynamically-typed language
+**Saqr** (Arabic: صقر, "falcon") is an educational
+compiler/interpreter lab built around a small, dynamically-typed toy-language
 implementation exercise with optional type annotations, first-class functions and closures,
 classes, arrays, maps, and modules. It ships with two execution engines —
 a tree-walking **interpreter** and a bytecode **compiler + virtual machine** —
@@ -14,7 +15,7 @@ and a standard library written partly in Saqr itself.
 
 Saqr is a teaching lab: every stage of the pipeline (lexer, parser,
 interpreter, compiler, VM, optimizer) is small enough to read in an
-afternoon, yet the language is expressive enough to write quicksort, a
+afternoon, yet the toy language used in the lab is expressive enough to write quicksort, a
 linked list, a bank-account model, and a word counter in it. All of those
 programs live in [`examples/`](examples/) and are exercised by
 [`tests/test_examples.py`](tests/test_examples.py).
@@ -222,9 +223,9 @@ Educational project. Use it, read it, break it, fix it.
 
 ## 🖼️ Project Snapshot
 
-![Saqr Language cover](https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=160&section=header&text=Saqr%20Language&fontSize=38&fontColor=ffffff&animation=fadeIn)
+![Saqr Lab cover](https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=160&section=header&text=Saqr%20Lab&fontSize=38&fontColor=ffffff&animation=fadeIn)
 
-![Saqr Language repository card](https://github-readme-stats.vercel.app/api/pin/?username=marbdalftah72-spec&repo=saqr-language&theme=tokyonight&hide_border=true)
+![Saqr Lab repository card](https://github-readme-stats.vercel.app/api/pin/?username=marbdalftah72-spec&repo=saqr-language&theme=tokyonight&hide_border=true)
 
 [🌐 Portfolio](https://marbdalftah72-spec.github.io/portfolio/) · [💼 LinkedIn](https://www.linkedin.com/in/ammar-abdelfattah-ai/) · [🐙 GitHub Profile](https://github.com/marbdalftah72-spec)
 
