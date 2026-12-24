@@ -1,29 +1,30 @@
-# Saqr — صقر
+# Saqr — Educational Compiler/Interpreter Lab
 
 > **Scope:** Saqr is a compiler and interpreter learning lab built in Python
 > to study how lexers, parsers, interpreters, bytecode compilers, virtual
 > machines and optimizers work. It is presented as an educational
-> implementation exercise, not as a production programming language.
+> implementation exercise. Saqr is not presented as a programming
+> language created by the author, and it is not a profile programming-language skill.
 
 **Saqr** (Arabic: صقر, "falcon") is an educational
-compiler/interpreter lab built around a small, dynamically-typed toy-language
-implementation exercise with optional type annotations, first-class functions and closures,
+compiler/interpreter lab built around a small example syntax used only
+inside the lab as an implementation exercise with optional type annotations, first-class functions and closures,
 classes, arrays, maps, and modules. It ships with two execution engines —
 a tree-walking **interpreter** and a bytecode **compiler + virtual machine** —
-plus an **optimizer** that rewrites programs before either engine runs them,
-and a standard library written partly in Saqr itself.
+plus an **optimizer** that rewrites example programs before either engine
+runs them, and standard-library exercises for the lab.
 
 Saqr is a teaching lab: every stage of the pipeline (lexer, parser,
 interpreter, compiler, VM, optimizer) is small enough to read in an
-afternoon, yet the toy language used in the lab is expressive enough to write quicksort, a
+afternoon, yet the example syntax used in the lab is expressive enough to write quicksort, a
 linked list, a bank-account model, and a word counter in it. All of those
 programs live in [`examples/`](examples/) and are exercised by
 [`tests/test_examples.py`](tests/test_examples.py).
 
-## A taste of Saqr
+## A taste of the lab's example syntax
 
 ```saqr
-// Fibonacci, three ways of thinking in one language:
+// Fibonacci, three ways of thinking in the lab example syntax:
 // plain functions, closures, and classes.
 
 fn fib(n: int) -> int {
@@ -89,7 +90,7 @@ print(acc.owner + ": " + str(acc.balance));   // Layla: 150
 ├── benchmarks/bench.py        interpreter vs VM vs optimized VM
 ├── tests/                     pytest suite (incl. test_examples.py)
 └── docs/
-    ├── en/                    tutorial, language reference, stdlib
+    ├── en/                    tutorial, lab syntax reference, stdlib
     │                          reference, internals, optimizer, embedding
     └── ar/                    Arabic tutorial and reference (دليل عربي)
 ```
@@ -131,8 +132,8 @@ PYTHONPATH=src python3 -m saqr
 
 English:
 
-1. [Tutorial](docs/en/tutorial.md) — learn Saqr from zero, in order.
-2. [Language reference](docs/en/language-reference.md) — grammar, semantics,
+1. [Tutorial](docs/en/tutorial.md) — learn the lab from zero, in order.
+2. [Lab syntax reference](docs/en/language-reference.md) — grammar, semantics,
    scoping, classes, modules, errors.
 3. [Standard library reference](docs/en/stdlib-reference.md) — every builtin
    and module function.
@@ -145,8 +146,8 @@ English:
 
 Arabic (العربية):
 
-1. [الدليل التعليمي](docs/ar/tutorial.md) — تعلّم لغة صقر خطوة بخطوة.
-2. [مرجع اللغة](docs/ar/reference.md) — القواعد والدلالات والمكتبة القياسية.
+1. [الدليل التعليمي](docs/ar/tutorial.md) — تعلّم مختبر صقر التعليمي خطوة بخطوة.
+2. [مرجع صيغة المختبر](docs/ar/reference.md) — القواعد والدلالات والمكتبة القياسية.
 
 ## Examples
 
