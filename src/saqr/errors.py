@@ -1,4 +1,4 @@
-"""Error types for the Saqr language front-end.
+"""Error types for the Saqr lab front-end.
 
 Every diagnostic produced by the lexer and the parser is a subclass of
 :class:`SaqrError`.  An error carries, whenever they are known:

@@ -1,4 +1,4 @@
-"""Interactive REPL for the Saqr (صقر) programming language.
+"""Interactive REPL for the Saqr (صقر) educational compiler/interpreter lab.
 
 Features
 --------

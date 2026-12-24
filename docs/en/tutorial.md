@@ -1,6 +1,6 @@
-# Saqr Tutorial
+# Saqr Lab Tutorial
 
-This tutorial teaches Saqr from zero. It assumes you have programmed before
+This tutorial teaches the Saqr educational compiler/interpreter lab from zero. It assumes you have programmed before
 (in any language) but assumes nothing about Saqr. Work through it in order;
 each section builds on the previous one, and every code block is a complete
 program you can save to a `.saqr` file and run.
@@ -276,7 +276,7 @@ print(xs);              // [5, 30, 8, 1]
 
 Sorting is not built in — it is three examples in this repository
 (`quicksort.saqr`, `mergesort.saqr`) precisely because writing it teaches
-the language. The stdlib does provide `array.sort` for real work.
+the lab pipeline. The stdlib does provide `array.sort` for real work.
 
 ## 8. Maps
 
@@ -450,6 +450,6 @@ Read the examples in this order; each is commented and self-contained:
 9. `module_import.saqr` — the standard library.
 10. `ackermann.saqr` — recursion depth, for the brave.
 
-Then read the [language reference](language-reference.md) for the precise
+Then read the [lab syntax reference](language-reference.md) for the precise
 rules, and [internals](internals.md) to see how your program becomes
 bytecode.

@@ -238,7 +238,7 @@ class Lexer:
         else:
             raise self._error(
                 f"unexpected character {ch!r}", line, col,
-                hint="this character is not part of the Saqr language",
+                hint="this character is not part of the Saqr lab example syntax",
             )
 
     def _identifier(self, line: int, col: int) -> None:

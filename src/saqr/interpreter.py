@@ -1,4 +1,4 @@
-"""Tree-walking interpreter for the Saqr language.
+"""Tree-walking interpreter for the Saqr educational compiler/interpreter lab.
 
 Public API
 ----------
@@ -34,7 +34,7 @@ reasonable dataclass-style AST for the Saqr grammar therefore works,
 including the small built-in fallback parser at the bottom of this file
 that is used only when ``saqr.parser`` is not importable yet.
 
-Language semantics (summary)
+Lab example-syntax semantics (summary)
 ----------------------------
 * Lexical scoping; closures capture variables **by reference**.
 * ``let`` declares in the current scope; plain assignment walks outward

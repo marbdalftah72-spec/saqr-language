@@ -1,4 +1,4 @@
-"""Command line interface for the Saqr (صقر) programming language.
+"""Command line interface for the Saqr (صقر) educational compiler/interpreter lab.
 
 Usage
 -----
@@ -84,7 +84,7 @@ EXIT_PROGRAM_ERROR = 1
 EXIT_USAGE = 2
 EXIT_BACKEND_MISSING = 3
 
-BANNER = f"Saqr صقر {VERSION} — a small language with let/fn/class/closures"
+BANNER = f"Saqr صقر {VERSION} — an educational compiler lab with let/fn/class/closures in its example syntax"
 
 
 class BackendUnavailable(RuntimeError):

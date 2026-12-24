@@ -1,4 +1,4 @@
-"""Semantic infrastructure for the Saqr language.
+"""Semantic infrastructure for the Saqr educational compiler/interpreter lab.
 
 This module is deliberately independent of the concrete AST classes
 produced by :mod:`saqr.parser` / :mod:`saqr.ast_nodes` (owned by the

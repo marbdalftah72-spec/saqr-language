@@ -1,4 +1,4 @@
-"""Runtime values for the Saqr language.
+"""Runtime values for the Saqr educational compiler/interpreter lab.
 
 This module defines every value type the tree-walking interpreter can
 manipulate, together with the small helper functions that give Saqr its
